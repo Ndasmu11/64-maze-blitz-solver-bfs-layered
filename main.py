@@ -30,13 +30,14 @@ def bfs(g, rows, cols):
     while front:
         d += 1
         nxt = []
+        ap = nxt.append  # bound once per layer, not once per cell
         for p in front:
             for nb in (p - 1, p + 1, p - w, p + w):
                 if not vis[nb]:
                     if nb == e:
                         return d
                     vis[nb] = 1
-                    nxt.append(nb)
+                    ap(nb)
         front = nxt
     return -1
 
